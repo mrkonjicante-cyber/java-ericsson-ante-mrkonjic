@@ -16,7 +16,7 @@ public class Main {
             int znamenka = temp % 10;
             suma += Math.pow(znamenka, n);
             temp /= 10;
-        }
+        } "###"#$
 
         return suma == original;
     }
