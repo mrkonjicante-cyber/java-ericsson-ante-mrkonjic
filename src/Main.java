@@ -1,29 +1,29 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args){
-        reversewords();
+
+    public static void main(String[] args) {
+        reverseWords();
     }
 
-    public static void reversewords(){
+    public static void reverseWords() {
 
-        System.out.println("Unesi rečenicu: ");
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Unesi rečenicu: ");
+        String tekst = sc.nextLine();
 
-        Scanner scanner = new Scanner(System.in);
-        String input = scanner.nextLine();
+        String[] nizRijeci = tekst.trim().split("\\s+");
+        String rezultat = "";
 
-        String[] words = input.trim().split("\\s+");
+        for (int i = nizRijeci.length - 1; i >= 0; i--) {
+            rezultat += nizRijeci[i];
 
-        StringBuilder stringBuilder = new StringBuilder();
-
-        for (int i = words.length -1; i >= 0; i--){
-            stringBuilder.append(words[i]);
-
-            if (i > 0){
-                stringBuilder.append(" ");
+            if (i != 0) {
+                rezultat += " ";
             }
         }
 
-        System.out.println(stringBuilder);
+        System.out.println(rezultat);
+        sc.close();
     }
 }
