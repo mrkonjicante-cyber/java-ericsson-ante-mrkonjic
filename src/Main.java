@@ -1,33 +1,35 @@
 import java.util.Scanner;
 
 public class Main {
-
-    public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-            countCharacters(sc.nextLine());
-        }
+    public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in);
+        characterCounter(scanner);
+        scanner.close();
     }
 
-    private static void countCharacters(String text) {
+    public static void characterCounter(Scanner scanner){
 
         System.out.print("Unesi string: ");
+        String string = scanner.nextLine();
 
-        int slova = 0;
-        int brojevi = 0;
-        int ostalo = 0;
+        int letters = 0;
+        int digits = 0;
+        int others = 0;
 
-        for (char znak : text.toCharArray()) {
-            if (Character.isLetter(znak)) {
-                slova++;
-            } else if (Character.isDigit(znak)) {
-                brojevi++;
+        for (int i = 0; i < string.length(); i++){
+            char c = string.charAt(i);
+
+            if (Character.isLetter(c)){
+                letters++;
+            } else if (Character.isDigit(c)){
+                digits++;
             } else {
-                ostalo++;
+                others++;
             }
         }
 
-        System.out.println("Slova: " + slova);
-        System.out.println("Brojevi: " + brojevi);
-        System.out.println("Ostali znakovi: " + ostalo);
+        System.out.printf("Slova: %d%n", letters);
+        System.out.printf("Brojevi: %d%n", digits);
+        System.out.printf("Ostali znakovi: %d%n", others);
     }
 }
