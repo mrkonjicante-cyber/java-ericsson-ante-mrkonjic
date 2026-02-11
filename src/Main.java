@@ -1,34 +1,35 @@
+import java.util.Scanner;
+
 public class Main {
-    public static boolean checkingArmstrong(int broj) {
-
-        int original = broj;
-        int suma = 0;
-
-        int n = 0;
-        int temp = broj;
-        while (temp > 0) {
-            n++;
-            temp /= 10;
-        }
-
-        temp = broj;
-        while (temp > 0) {
-            int znamenka = temp % 10;
-            suma += Math.pow(znamenka, n);
-            temp /= 10;
-        } "###"#$
-
-        return suma == original;
+    public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in);
+        characterCounter(scanner);
+        scanner.close();
     }
 
-    public static void main(String[] args) {
+    public static void characterCounter(Scanner scanner){
 
-        System.out.println("Armstrongovi brojevi između 1 i " + 9999 + " su:");
+        System.out.print("Unesi string: ");
+        String string = scanner.nextLine();
 
-        for (int i = 1; i <= 9999; i++) {
-            if (checkingArmstrong(i)) {
-                System.out.println(i);
+        int letters = 0;
+        int digits = 0;
+        int others = 0;
+
+        for (int i = 0; i < string.length(); i++){
+            char c = string.charAt(i);
+
+            if (Character.isLetter(c)){
+                letters++;
+            } else if (Character.isDigit(c)){
+                digits++;
+            } else {
+                others++;
             }
         }
+
+        System.out.printf("Slova: %d%n", letters);
+        System.out.printf("Brojevi: %d%n", digits);
+        System.out.printf("Ostali znakovi: %d%n", others);
     }
 }
